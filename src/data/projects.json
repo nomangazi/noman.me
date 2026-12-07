@@ -1,10 +1,261 @@
 [
   {
+    "slug": "functional-movement-systems",
+    "name": "Functional Movement Systems (FMS)",
+    "dateRange": "2026 – present",
+    "description": "Backend engineer and technical support for a fitness and rehab certification platform with 345K+ users: scheduled cloud jobs, databases, file storage, CRM sync, the FMS Pro launch and a full platform migration.",
+    "tags": [
+      "ASP.NET",
+      "Laravel",
+      "Next.js",
+      "Azure Functions",
+      "Azure SQL",
+      "Blob Storage",
+      "HubSpot"
+    ],
+    "hasCaseStudy": true,
+    "caseStudy": {
+      "subtitle": "Keeping a 345K-user certification platform running every day while moving it, piece by piece, to a new system.",
+      "role": "Software Engineer & Technical Support",
+      "timeline": "Jan 2026 – present",
+      "stack": "ASP.NET (Framework & Core), Laravel, Next.js, Azure Functions & WebJobs, Azure SQL, Azure Blob Storage, FTP, HubSpot",
+      "category": "Health-Tech / Education & Certification",
+      "architecture": [
+        {
+          "title": "Main site",
+          "sub": "Courses, store, checkout"
+        },
+        {
+          "title": "FMS Pro",
+          "sub": "Screens & client reports"
+        },
+        {
+          "title": "APIs",
+          "sub": "Main API + Pro API"
+        },
+        {
+          "title": "Admin portal",
+          "sub": "Members, orders, content"
+        },
+        {
+          "title": "Scheduled jobs",
+          "sub": "Renewals, CRM, imports"
+        },
+        {
+          "title": "Data & files",
+          "sub": "SQL + blob + FTP"
+        }
+      ],
+      "architectureCaption": "High-level system map — simplified for illustration",
+      "overview": "Functional Movement Systems trains and certifies physical therapists, coaches, trainers and other movement professionals. Members buy courses, take exams, earn certifications and renew them every year. Behind it is a platform that grew over more than a decade: a public site and store, an admin portal, a professional app called FMS Pro, two APIs and a set of scheduled jobs, all sharing one database of more than 345,000 user accounts. When I joined in January 2026 the team was in the middle of a big change: an older Windows-based system was being replaced by a new site and API, while the old parts still ran production. My job is to be the person who understands how all of it fits together: I handle technical support for live issues, own the scheduled jobs, databases and file storage, build new product rules for FMS Pro, and plan and carry out the moves from the old system to the new one without losing data or breaking a member's account.",
+      "contributions": [
+        {
+          "title": "Technical support on a live 345K-user system",
+          "points": [
+            "I am the first line for production issues raised by the client team: wrong course progress, duplicate accounts, missing orders in the CRM, slow login pages, renewals that did or didn't charge.",
+            "Every issue follows the same path: reproduce it, trace it through the site, API, jobs and database, find the real cause, then fix it and explain it back in plain language, not just close the ticket.",
+            "Production data is checked with read-only queries first. Every data change is written as a script with a matching rollback script, reviewed, and run once, so a fix never turns into a second incident.",
+            "Example: an order looked 'lost' in the CRM. Tracing it showed two separate causes. One accepted upsell was dropped by the checkout code (fixed in code, then backfilled), and the main order was only late because a sync job skipped users without an external ID yet."
+          ]
+        },
+        {
+          "title": "Scheduled jobs: renewals, CRM sync and imports",
+          "points": [
+            "Own the timer-based cloud functions and jobs that renew memberships, sync contacts and deals to the CRM, and import data from partners.",
+            "Rewrote the membership renewal logic and documented exactly who gets picked, when it runs, and what price is charged. A 3-day retry window means a missed run never skips a member.",
+            "Found 35 members from the old system whose saved renewal price did not match their plan. Confirmed none would be charged wrongly, and wrote up the risk so the business could decide.",
+            "Extended the nightly CRM sync with membership type, status and expiry, FMS Pro usage, profession and onboarding answers, and cancellation reasons, so marketing works from current data. The job only reads recent changes instead of all 345K users each night."
+          ]
+        },
+        {
+          "title": "FMS Pro: launch rules, sign-in and reports",
+          "points": [
+            "Turned the launch business rules into code: Academy members and Certified Pros get FMS Pro automatically, everyone with a past membership gets an open trial window from launch day, and expired or suspended accounts see a clear 'your access has ended' screen instead of a failed login.",
+            "A Pro owner account is created automatically on first login with existing FMS credentials, so professionals don't register twice. Found and cleaned up duplicate owner accounts in production, with a rollback ready.",
+            "Planned single sign-on from the main site to FMS Pro using a one-time code, so a logged-in member opens FMS Pro without typing a password, while keeping every existing access rule.",
+            "Built and redesigned client assessment reports and screens, deployed them to staging, and tested them with the product owner before release."
+          ]
+        },
+        {
+          "title": "Data, file storage and the platform migration",
+          "points": [
+            "Mapped every place the old and new systems keep files: cloud blob storage, binary columns in the database, temporary folders on the web server, a read-only file host and FTP. This became the input for the new storage design.",
+            "Moved member files out of the database and old hosts, such as exporting profile photos for the new site, with lists to check that every file arrived.",
+            "Planned the rewrite of the FMS Pro API from the old Windows framework to a modern API that runs in Linux containers, ports only the ~65 endpoints the app really uses, sends reports and emails through a background queue, and stores files the same way as the main API.",
+            "Set up the new release flow: work goes to main, then a UAT environment, then production through staging slots that can be swapped and swapped back, replacing manual file uploads to the server.",
+            "Wrote database migrations for schema changes (for example splitting one assessment score into two) that keep older records readable."
+          ]
+        },
+        {
+          "title": "Visibility, security and reporting",
+          "points": [
+            "Built usage reports for the business, such as daily logged-in activity, using pages a member only sees after login. A cookie keeps people logged in, so counting logins alone undercounted real use.",
+            "Ran a security review of the new API and admin and ranked the findings by priority, covering payments, sign-in, file links and dependencies, so the riskiest fixes go first.",
+            "Investigated a production login slowdown end to end (browser, network, server, database) instead of guessing, and answered vendor security questionnaires for the client."
+          ]
+        }
+      ],
+      "beforeAfter": [
+        {
+          "aspect": "Live issues",
+          "before": "Fixed ad hoc, cause often unknown",
+          "after": "Reproduce → root cause → reviewed fix with rollback → plain-language report"
+        },
+        {
+          "aspect": "Data changes",
+          "before": "Direct edits on production",
+          "after": "Read-only checks first, scripted change + rollback"
+        },
+        {
+          "aspect": "Renewals",
+          "before": "Logic unclear, old prices hidden in profiles",
+          "after": "Documented rules, 3-day retry, mismatches reported"
+        },
+        {
+          "aspect": "CRM data",
+          "before": "Partial and often stale",
+          "after": "Nightly sync of membership, Pro usage and onboarding data"
+        },
+        {
+          "aspect": "FMS Pro access",
+          "before": "Separate sign-up, confusing lockouts",
+          "after": "Auto Pro account, launch trial, clear expiry screen"
+        },
+        {
+          "aspect": "File storage",
+          "before": "Spread across DB, disk, blob and FTP, undocumented",
+          "after": "Fully mapped, moving to one blob storage pattern"
+        },
+        {
+          "aspect": "Hosting & releases",
+          "before": "Windows servers, files uploaded by hand",
+          "after": "Linux containers, main → UAT → production with swap slots"
+        }
+      ],
+      "prevProjectLabel": "← VibeRX",
+      "nextProjectLabel": "BeyondRxAid →"
+    }
+  },
+  {
+    "slug": "viberx",
+    "name": "VibeRX",
+    "dateRange": "2026 – present",
+    "description": "Telehealth prescription platform with a patient portal, an admin portal and an API: medical intake, subscription billing, pharmacy routing and a partner pharmacy integration.",
+    "tags": [
+      "Laravel",
+      "PHP",
+      "Next.js",
+      "PostgreSQL",
+      "Redis",
+      "Stripe",
+      "Docker"
+    ],
+    "hasCaseStudy": true,
+    "caseStudy": {
+      "subtitle": "A telehealth prescription platform built spec-first, from a patient's intake to the pharmacy's door.",
+      "role": "Backend Engineer",
+      "timeline": "2026 – present",
+      "stack": "Laravel, PHP, Next.js, PostgreSQL, Redis, Stripe, Docker",
+      "category": "Health-Tech / Telehealth",
+      "architecture": [
+        {
+          "title": "Patient portal",
+          "sub": "Sign-up, intake, orders"
+        },
+        {
+          "title": "API",
+          "sub": "Business rules"
+        },
+        {
+          "title": "Admin portal",
+          "sub": "Clinical & support team"
+        },
+        {
+          "title": "Workers",
+          "sub": "Queues + scheduler"
+        },
+        {
+          "title": "Data",
+          "sub": "PostgreSQL + Redis"
+        },
+        {
+          "title": "Partners",
+          "sub": "Payments, pharmacy"
+        }
+      ],
+      "architectureCaption": "High-level system architecture — simplified for illustration",
+      "overview": "VibeRX lets a patient sign up, complete a medical intake, have a prescription reviewed by a provider and receive medication on a subscription. It is one repository with three apps: a patient portal, an API that holds every business rule, and an admin portal for the clinical and support team, plus background workers for email, OTP and partner messages. The project is run spec-first: every feature starts as a written proposal with its rules and edge cases, it is reviewed, then built and tested, then archived as the record of how the system behaves. That record is what lets a small team move fast without the code and the business drifting apart.",
+      "contributions": [
+        {
+          "title": "Subscription billing",
+          "points": [
+            "Built billing pause and resume, so a patient can stop deliveries for a while without cancelling and losing their history.",
+            "Made billing safe when the payment provider fails: clear states and retries instead of silent failures or double charges.",
+            "Kept dashboard numbers in line with what was actually billed."
+          ]
+        },
+        {
+          "title": "Orders, refills and the pharmacy",
+          "points": [
+            "Implemented pharmacy routing that decides where each order is filled.",
+            "Integrated a partner pharmacy end to end: product catalogue mapping, dosing instructions and order hand-off, worked out with the partner over email.",
+            "Each new order or refill asks the patient to confirm their details again, as required for prescriptions.",
+            "Outgoing messages go through an outbox that a scheduled job processes every few seconds, so nothing is lost if a partner is down."
+          ]
+        },
+        {
+          "title": "Platform, quality and launch",
+          "points": [
+            "Made the whole stack (API, admin, workers, database, cache and a local mail catcher) start with one command, matching the server, so local bugs match production bugs.",
+            "Fixed and extended the admin test suite, and tested features end to end in a real browser before merging.",
+            "Worked directly with the client on production readiness: cloud and payment access, domains, credentials and open dependencies."
+          ]
+        }
+      ],
+      "beforeAfter": [
+        {
+          "aspect": "Planning",
+          "before": "Ideas in chat threads",
+          "after": "Written, reviewed proposal for every feature"
+        },
+        {
+          "aspect": "Billing",
+          "before": "Cancel only",
+          "after": "Pause, resume and safe retries"
+        },
+        {
+          "aspect": "Pharmacy",
+          "before": "Manual hand-off",
+          "after": "Automatic routing and partner integration"
+        },
+        {
+          "aspect": "Messages",
+          "before": "Sent inline, lost on failure",
+          "after": "Outbox with scheduled retries"
+        },
+        {
+          "aspect": "Local setup",
+          "before": "Several manual steps",
+          "after": "One command, same as the server"
+        }
+      ],
+      "prevProjectLabel": "← BeyondRxAid",
+      "nextProjectLabel": "FMS →"
+    }
+  },
+  {
     "slug": "beyondrxaid",
     "name": "BeyondRxAid",
     "dateRange": "2023 – 2025",
     "description": "HIPAA-compliant healthcare prescription management platform, fully rebuilt from MVC to ASP.NET Core 9 with real-time SignalR notifications and AWS KMS encryption.",
-    "tags": [".NET Core 9", "SQL Server", "Redis", "AWS KMS", "SignalR", "Docker"],
+    "tags": [
+      ".NET Core 9",
+      "SQL Server",
+      "Redis",
+      "AWS KMS",
+      "SignalR",
+      "Docker"
+    ],
     "hasCaseStudy": true,
     "caseStudy": {
       "subtitle": "HIPAA-compliant healthcare prescription management platform — rebuilt from the ground up.",
@@ -13,12 +264,30 @@
       "stack": "ASP.NET Core 9, SQL Server, Redis, AWS KMS, Docker, SignalR",
       "category": "Health-Tech / SaaS",
       "architecture": [
-        { "title": "Client", "sub": "React / Browser" },
-        { "title": "API", "sub": "ASP.NET Core 9" },
-        { "title": "Cache", "sub": "Redis" },
-        { "title": "Database", "sub": "SQL Server" },
-        { "title": "KMS", "sub": "AWS KMS" },
-        { "title": "Storage", "sub": "S3 / Secrets" }
+        {
+          "title": "Client",
+          "sub": "React / Browser"
+        },
+        {
+          "title": "API",
+          "sub": "ASP.NET Core 9"
+        },
+        {
+          "title": "Cache",
+          "sub": "Redis"
+        },
+        {
+          "title": "Database",
+          "sub": "SQL Server"
+        },
+        {
+          "title": "KMS",
+          "sub": "AWS KMS"
+        },
+        {
+          "title": "Storage",
+          "sub": "S3 / Secrets"
+        }
       ],
       "architectureCaption": "High-level system architecture — for illustration",
       "overview": "BeyondRxAid began as a tightly coupled ASP.NET MVC 5 monolith with no caching layer, no background processing, and a deployment pipeline that required manual IIS restarts. The goal was to rebuild it into a maintainable, HIPAA-compliant system while keeping the existing user base uninterrupted — migrating data, re-architecting service boundaries, and introducing cloud infrastructure without a single extended downtime window.",
@@ -59,26 +328,49 @@
         }
       ],
       "beforeAfter": [
-        { "aspect": "Framework", "before": "ASP.NET MVC 5 (.NET Framework 4.8)", "after": "ASP.NET Core 9 (cross-platform)" },
-        { "aspect": "ORM / Data access", "before": "ADO.NET + raw SQL", "after": "EF Core + EFCore.BulkExtensions" },
-        { "aspect": "Caching", "before": "None", "after": "Redis (distributed cache + pub/sub)" },
-        { "aspect": "Authentication", "before": "Forms Authentication", "after": "JWT Bearer + OAuth 2.0" },
-        { "aspect": "Background jobs", "before": "Windows Service (manual deploy)", "after": "Quartz.NET + ECS worker" },
-        { "aspect": "Real-time updates", "before": "30-second client polling", "after": "SignalR WebSocket hub" },
-        { "aspect": "Encryption", "before": "None (plaintext PHI)", "after": "AWS KMS envelope encryption" },
-        { "aspect": "Deployment", "before": "Manual IIS restart on bare metal", "after": "Docker + ECS Fargate, blue-green" }
+        {
+          "aspect": "Framework",
+          "before": "ASP.NET MVC 5 (.NET Framework 4.8)",
+          "after": "ASP.NET Core 9 (cross-platform)"
+        },
+        {
+          "aspect": "ORM / Data access",
+          "before": "ADO.NET + raw SQL",
+          "after": "EF Core + EFCore.BulkExtensions"
+        },
+        {
+          "aspect": "Caching",
+          "before": "None",
+          "after": "Redis (distributed cache + pub/sub)"
+        },
+        {
+          "aspect": "Authentication",
+          "before": "Forms Authentication",
+          "after": "JWT Bearer + OAuth 2.0"
+        },
+        {
+          "aspect": "Background jobs",
+          "before": "Windows Service (manual deploy)",
+          "after": "Quartz.NET + ECS worker"
+        },
+        {
+          "aspect": "Real-time updates",
+          "before": "30-second client polling",
+          "after": "SignalR WebSocket hub"
+        },
+        {
+          "aspect": "Encryption",
+          "before": "None (plaintext PHI)",
+          "after": "AWS KMS envelope encryption"
+        },
+        {
+          "aspect": "Deployment",
+          "before": "Manual IIS restart on bare metal",
+          "after": "Docker + ECS Fargate, blue-green"
+        }
       ],
-      "prevProjectLabel": "← NexoNotes",
-      "nextProjectLabel": "Lumina Metrics →"
+      "prevProjectLabel": "← FMS",
+      "nextProjectLabel": "VibeRX →"
     }
-  },
-  {
-    "slug": "functional-movement-systems",
-    "name": "Functional Movement Systems (FMS)",
-    "dateRange": "2024 – 2025",
-    "description": "Multi-platform health-tech system powering a 40+ module admin portal, a 110-endpoint REST API, and Azure WebJobs for automated billing.",
-    "tags": ["ASP.NET Core", "Web API", "Angular 16", "Azure DevOps", "Azure SQL"],
-    "hasCaseStudy": false,
-    "caseStudy": null
   }
 ]

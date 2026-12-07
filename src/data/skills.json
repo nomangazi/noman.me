@@ -1,6 +1,7 @@
 {
   "keySkills": [
     "ASP.NET Core",
+    "Laravel",
     "PostgreSQL",
     "Redis",
     "Clean Architecture",
@@ -12,6 +13,8 @@
     "ASP.NET Core",
     "AWS",
     "Azure",
+    "Azure Blob Storage",
+    "Azure Functions",
     "C#",
     "CI/CD",
     "Clean Architecture",
@@ -22,26 +25,68 @@
     "Event-Driven Architecture",
     "GitHub Actions",
     "gRPC",
+    "HubSpot",
+    "Laravel",
     "Microservices",
+    "Next.js",
     "Nginx",
+    "PHP",
     "PostgreSQL",
     "Redis",
     "SignalR",
     "SOLID Principles",
     "SQL Server",
+    "Stripe",
     "Web API"
   ],
   "tools": [
-    { "code": "C#", "label": "C#" },
-    { "code": ".NET", "label": ".NET" },
-    { "code": "TS", "label": "TypeScript" },
-    { "code": "PG", "label": "PostgreSQL" },
-    { "code": "SQL", "label": "SQL Server" },
-    { "code": "RD", "label": "Redis" },
-    { "code": "DK", "label": "Docker" },
-    { "code": "GH", "label": "GitHub Actions" },
-    { "code": "AWS", "label": "AWS" },
-    { "code": "AZ", "label": "Azure" },
-    { "code": "NX", "label": "Nginx" }
+    {
+      "code": "C#",
+      "label": "C#"
+    },
+    {
+      "code": ".NET",
+      "label": ".NET"
+    },
+    {
+      "code": "LV",
+      "label": "Laravel"
+    },
+    {
+      "code": "TS",
+      "label": "TypeScript"
+    },
+    {
+      "code": "PG",
+      "label": "PostgreSQL"
+    },
+    {
+      "code": "SQL",
+      "label": "SQL Server"
+    },
+    {
+      "code": "RD",
+      "label": "Redis"
+    },
+    {
+      "code": "DK",
+      "label": "Docker"
+    },
+    {
+      "code": "GH",
+      "label": "GitHub Actions"
+    },
+    {
+      "code": "AWS",
+      "label": "AWS"
+    },
+    {
+      "code": "AZ",
+      "label": "Azure"
+    },
+    {
+      "code": "NX",
+      "label": "Nginx"
+    }
   ]
 }

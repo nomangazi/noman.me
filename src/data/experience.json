@@ -5,10 +5,11 @@
     "employmentType": "Full-time",
     "startDate": "Feb 2026",
     "endDate": "Present",
-    "description": "Leading the development of scalable healthcare and SaaS solutions, focused on enterprise-level engineering and modern backend architecture.",
+    "description": "Backend engineer and technical support on US health-tech products, from live production support to new product launches and platform migrations.",
     "bullets": [
-      "Own architecture decisions for two core services touching PHI-adjacent data",
-      "Mentoring newer engineers on ASP.NET Core and PostgreSQL patterns"
+      "Technical support and backend for Functional Movement Systems (345K+ users): scheduled cloud jobs, databases, file storage (blob + FTP) and CRM sync",
+      "Built the FMS Pro launch access rules and auto account creation; planning and running the move to Linux containers",
+      "Building VibeRX, a telehealth platform: subscription billing, pharmacy routing and a partner pharmacy integration"
     ],
     "icon": "settings"
   },

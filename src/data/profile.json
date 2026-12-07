@@ -17,5 +17,5 @@
   "email": "contact@noman.me",
   "cvUrl": "mailto:contact@noman.me?subject=CV%20request",
   "heroHeadline": "Backend Software Engineer.",
-  "heroBody": "Building reliable APIs and backend systems with C#, .NET Core, and PostgreSQL — the parts of a product that have to work correctly every single time."
+  "heroBody": "Building reliable APIs and backend systems with C#, .NET, Laravel and PostgreSQL — the parts of a product that have to work correctly every single time."
 }
